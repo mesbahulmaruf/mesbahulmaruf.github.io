@@ -17,7 +17,7 @@
 :root{
   --paper:#EDEFEA; --surface:#F7F8F4; --ink:#16180F;
   --muted:#5E6356; --rule:#C4C8BC; --hair:#DADDD3; --grid:#E1E4DA;
-  --accent:#C7301A; --blue:#2F4E7E; --green:#3F7A4A; --gold:#B0821E;
+  --accent:#C7301A; --blue:#2F4E7E; --green:#3F7A4A; --gold:#B0821E; --orange:#A65200;
   --f-disp:"Barlow Condensed",Impact,sans-serif;
   --f-body:"Barlow",system-ui,sans-serif;
   --f-mono:"Space Mono",ui-monospace,monospace;
@@ -26,7 +26,7 @@
 [data-theme="dark"]{
   --paper:#0E1013; --surface:#171A1F; --ink:#E9EBE6;
   --muted:#868C84; --rule:#2A2E35; --hair:#1E2228; --grid:#191D23;
-  --accent:#FF4A2B; --blue:#7FA9E6; --green:#5CC073; --gold:#E0AE44;
+  --accent:#FF4A2B; --blue:#7FA9E6; --green:#5CC073; --gold:#E0AE44; --orange:#FF9A3C;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -810,6 +810,7 @@ section:last-of-type{border-bottom:none}
 .stat b{display:inline-block; font-weight:400; padding:4px 9px; border:1.5px solid var(--rule)}
 .stat b.pub{border-color:var(--green); color:var(--green); font-weight:700}
 .stat b.live{border-color:var(--accent); color:var(--accent); font-weight:700}
+.stat b.review{border-color:var(--orange); color:var(--orange); font-weight:700}
 .stat .yr{display:block; margin-top:9px}
 .paper h3{font-family:var(--f-disp); font-weight:600; font-size:1.34rem; line-height:1.14; text-transform:uppercase; margin:0 0 7px}
 .paper .authors{font-size:.9rem; color:var(--muted); margin:0}
@@ -2695,7 +2696,7 @@ const timelineHTML = list => `<div class="tl">${list.map(e=>`
     <ul>${e.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
   </div>`).join("")}</div>`;
 const CITEABLE = ["Published","In press","Thesis"];
-const badgeClass = s => s==="Published"?"pub":(CITEABLE.includes(s)?"live":"");
+const badgeClass = s => s==="Published"?"pub":s==="Under review"?"review":(CITEABLE.includes(s)?"live":"");
 function bibtex(p){
   const surname = p.authors.split(",")[0].trim().split(/\s+/).pop().toLowerCase();
   const word = p.title.toLowerCase().replace(/[^a-z\s]/g,"").split(/\s+/)
